@@ -26,7 +26,8 @@ void count_letters_unthreaded(int *counts, char *letters, int num_chars) {
  * once no thread can use it anymore.
  */
 void count_letters_threaded(int *counts, char *letters, int num_chars, int num_threads) {
-    pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+    pthread_mutex_t mutex;
+    pthread_mutex_init(&mutex, NULL);
     pthread_t threads[num_threads];
     tally_arg args[num_threads];
 
